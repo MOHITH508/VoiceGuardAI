@@ -1,0 +1,88 @@
+{
+  "benchmark_name": "VoiceGuard AI Local Empirical Benchmark Suite",
+  "recorded_at": "2026-12-05T08:43:19.294966+00:00",
+  "environment": {
+    "os": "Windows 11",
+    "python_version": "3.14.0",
+    "cpu_count": 16,
+    "database_backend": "SQLite (WAL mode) - single-node local benchmark",
+    "uvicorn_workers": 1,
+    "llm_mode": "none (deterministic engine)",
+    "server_rss_before_mb": 97.21,
+    "server_rss_after_mb": 108.51
+  },
+  "accuracy_metrics": {
+    "dataset_size": 35,
+    "evaluated_binary_cases": 34,
+    "expected_failures_verified": 1,
+    "true_positives": 19,
+    "false_positives": 0,
+    "true_negatives": 15,
+    "false_negatives": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1_score": 1.0,
+    "false_positive_rate": 0.0,
+    "false_negative_rate": 0.0,
+    "mean_e2e_latency_ms": 41.166
+  },
+  "scenarios": [
+    {
+      "name": "Normal Load (single ingest + eval, concurrency=2)",
+      "total_requests": 60,
+      "concurrency": 2,
+      "batch_size": 1,
+      "calls_processed": 60,
+      "duration_s": 19.246,
+      "rps": 3.12,
+      "calls_per_second": 3.12,
+      "p50_ms": 38.554,
+      "p95_ms": 96.897,
+      "p99_ms": 178.75,
+      "error_rate": 0.0
+    },
+    {
+      "name": "Burst Load (single ingest + eval, concurrency=16)",
+      "total_requests": 120,
+      "concurrency": 16,
+      "batch_size": 1,
+      "calls_processed": 120,
+      "duration_s": 12.545,
+      "rps": 9.57,
+      "calls_per_second": 9.57,
+      "p50_ms": 43.872,
+      "p95_ms": 191.928,
+      "p99_ms": 253.396,
+      "error_rate": 0.0
+    },
+    {
+      "name": "Large Batch Ingestion (25 calls/batch, concurrency=4)",
+      "total_requests": 16,
+      "concurrency": 4,
+      "batch_size": 25,
+      "calls_processed": 400,
+      "duration_s": 5.547,
+      "rps": 2.88,
+      "calls_per_second": 72.12,
+      "p50_ms": 809.424,
+      "p95_ms": 1283.2,
+      "p99_ms": 1336.995,
+      "error_rate": 0.0
+    },
+    {
+      "name": "Concurrent Duplicate Idempotency Storm (concurrency=16)",
+      "total_requests": 32,
+      "concurrency": 16,
+      "batch_size": 1,
+      "calls_processed": 32,
+      "duration_s": 3.865,
+      "rps": 8.28,
+      "calls_per_second": 8.28,
+      "p50_ms": 43.099,
+      "p95_ms": 92.797,
+      "p99_ms": 100.208,
+      "error_rate": 0.0
+    }
+  ],
+  "assumptions_note": "Measured on a single local machine with 1 Uvicorn worker and SQLite WAL. 100,000 calls/day averages ~1.16 calls/sec, while 10x burst concurrency (~12-35 RPS) requires horizontal API replicas behind a load balancer, async worker queues, and PostgreSQL connection pooling. Local benchmarks do not by themselves prove multi-node production capacity."
+}

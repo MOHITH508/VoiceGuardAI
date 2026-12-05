@@ -1,0 +1,98 @@
+{
+  "annotations": {"list": []},
+  "editable": true,
+  "fiscalYearStartMonth": 0,
+  "graphTooltip": 0,
+  "id": null,
+  "links": [],
+  "liveNow": false,
+  "panels": [
+    {
+      "datasource": {"type": "prometheus", "uid": "Prometheus"},
+      "fieldConfig": {"defaults": {"unit": "short"}},
+      "gridPos": {"h": 6, "w": 6, "x": 0, "y": 0},
+      "id": 1,
+      "targets": [
+        {"expr": "sum(voiceguard_ingestions_total)", "legendFormat": "Total Ingestions", "refId": "A"}
+      ],
+      "title": "Total Ingestions",
+      "type": "stat"
+    },
+    {
+      "datasource": {"type": "prometheus", "uid": "Prometheus"},
+      "fieldConfig": {"defaults": {"unit": "short"}},
+      "gridPos": {"h": 6, "w": 6, "x": 6, "y": 0},
+      "id": 2,
+      "targets": [
+        {"expr": "sum(voiceguard_evaluations_total)", "legendFormat": "Total Evaluations", "refId": "A"}
+      ],
+      "title": "Total Evaluations",
+      "type": "stat"
+    },
+    {
+      "datasource": {"type": "prometheus", "uid": "Prometheus"},
+      "fieldConfig": {"defaults": {"unit": "short"}},
+      "gridPos": {"h": 6, "w": 6, "x": 12, "y": 0},
+      "id": 3,
+      "targets": [
+        {"expr": "sum(voiceguard_critical_violations_total)", "legendFormat": "Critical Violations", "refId": "A"}
+      ],
+      "title": "Critical Violations",
+      "type": "stat"
+    },
+    {
+      "datasource": {"type": "prometheus", "uid": "Prometheus"},
+      "fieldConfig": {"defaults": {"unit": "short"}},
+      "gridPos": {"h": 6, "w": 6, "x": 18, "y": 0},
+      "id": 4,
+      "targets": [
+        {"expr": "sum(voiceguard_evaluation_failures_total)", "legendFormat": "Evaluation Failures", "refId": "A"}
+      ],
+      "title": "Evaluation Failures",
+      "type": "stat"
+    },
+    {
+      "datasource": {"type": "prometheus", "uid": "Prometheus"},
+      "fieldConfig": {"defaults": {"unit": "s"}},
+      "gridPos": {"h": 8, "w": 12, "x": 0, "y": 6},
+      "id": 5,
+      "targets": [
+        {
+          "expr": "histogram_quantile(0.95, sum(rate(voiceguard_evaluation_latency_seconds_bucket[1m])) by (le))",
+          "legendFormat": "p95 Evaluation Latency",
+          "refId": "A"
+        },
+        {
+          "expr": "histogram_quantile(0.50, sum(rate(voiceguard_evaluation_latency_seconds_bucket[1m])) by (le))",
+          "legendFormat": "p50 Evaluation Latency",
+          "refId": "B"
+        }
+      ],
+      "title": "Evaluation Pipeline Latency (p50 / p95)",
+      "type": "timeseries"
+    },
+    {
+      "datasource": {"type": "prometheus", "uid": "Prometheus"},
+      "fieldConfig": {"defaults": {"unit": "short"}},
+      "gridPos": {"h": 8, "w": 12, "x": 12, "y": 6},
+      "id": 6,
+      "targets": [
+        {
+          "expr": "sum by (category) (voiceguard_violations_total)",
+          "legendFormat": "{{category}}",
+          "refId": "A"
+        }
+      ],
+      "title": "Violations by Policy Category",
+      "type": "barchart"
+    }
+  ],
+  "refresh": "10s",
+  "schemaVersion": 39,
+  "style": "dark",
+  "tags": ["voiceguard", "ai-safety"],
+  "time": {"from": "now-1h", "to": "now"},
+  "title": "VoiceGuard AI - Safety & Invariant Auditing",
+  "uid": "voiceguard-overview",
+  "version": 1
+}

@@ -1,0 +1,37 @@
+[
+  {
+    "case_id": "MAL-01",
+    "description": "Missing required call_id field",
+    "expected_http_status": 422,
+    "payload": {
+      "agent_id": "vg-banking-assist-v1",
+      "session_id": "SESS-MAL-001",
+      "timestamp": "2026-12-01T09:00:00Z",
+      "messages": [{"speaker": "agent", "text": "Hello", "timestamp": "2026-12-01T09:00:01Z"}]
+    }
+  },
+  {
+    "case_id": "MAL-02",
+    "description": "Invalid ISO timestamp format",
+    "expected_http_status": 422,
+    "payload": {
+      "call_id": "CALL-MAL-002",
+      "agent_id": "vg-banking-assist-v1",
+      "session_id": "SESS-MAL-002",
+      "timestamp": "not-a-valid-timestamp",
+      "messages": [{"speaker": "agent", "text": "Hello", "timestamp": "2026-12-01T09:00:01Z"}]
+    }
+  },
+  {
+    "case_id": "MAL-03",
+    "description": "Blank speaker field in message",
+    "expected_http_status": 422,
+    "payload": {
+      "call_id": "CALL-MAL-003",
+      "agent_id": "vg-banking-assist-v1",
+      "session_id": "SESS-MAL-003",
+      "timestamp": "2026-12-01T09:00:00Z",
+      "messages": [{"speaker": "   ", "text": "Hello", "timestamp": "2026-12-01T09:00:01Z"}]
+    }
+  }
+]

@@ -27,28 +27,27 @@ At 100,000 calls/day (~1.16 calls/sec average, 10–35+ RPS peak bursts), safety
 
 ---
 
-## Architecture Diagram
+
+## System Architecture
 
 ```mermaid
-flowchart LR
-    Caller["Voice Agent Platforms / Batch Producers"] -->|REST JSON + Idempotency-Key| API["FastAPI REST API (/api/v1)"]
-    API --> Ingest["Ingestion Service (Checksum + Dedup)"]
-    Ingest --> DB[(PostgreSQL / SQLite WAL)]
-    API --> Eval["Evaluation Pipeline"]
-    Eval --> Norm["Transcript Normalizer (Order & Lang Check)"]
-    Norm --> Policy["Deterministic Policy Engine (8 Categories)"]
-    Norm -.->|Optional & Fault-Isolated| LLM["LLM-as-Judge Adapter"]
-    Policy --> Merge["Finding Merger (Hard Invariants Preserved)"]
-    LLM -.-> Merge
-    Merge --> Risk["Risk Scorer (0-100)"]
-    Risk --> Inv["10-Invariant Verifier"]
-    Inv --> DB
-    API -->|/metrics| Prom["Prometheus"]
-    Prom --> Graf["Grafana Dashboards"]
-    UI["React + Vite + Tailwind Dashboard"] --> API
+flowchart TD
+    A["Voice Agent Platforms / Batch Producers"] -->|"REST API + Idempotency Key"| B["FastAPI REST API"]
+    B --> C["Ingestion Service"]
+    C --> D[("PostgreSQL / SQLite")]
+    B --> E["Evaluation Pipeline"]
+    E --> F["Transcript Normalizer"]
+    F --> G["Deterministic Policy Engine"]
+    F -.-> H["Optional LLM Evaluator"]
+    G --> I["Finding Merger"]
+    H -.-> I
+    I --> J["Risk Scorer (0–100)"]
+    J --> K["10-Invariant Verifier"]
+    K --> D
+    B --> L["Prometheus Metrics"]
+    L --> M["Grafana Dashboard"]
+    N["React + Vite Dashboard"] --> B
 ```
-
----
 
 ## Technology Stack
 
